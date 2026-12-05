@@ -34,6 +34,16 @@ Mở [ứng dụng](http://127.0.0.1:5173) và [API health](http://127.0.0.1:800
 
 Khóa Gemini chỉ đặt trong `backend/.env`. Khi dịch vụ AI lỗi, giao diện cho nhập món thủ công; dữ liệu đã lưu vẫn được giữ. Mỗi món cần được kiểm tra và xác nhận trước khi cộng vào thực đơn.
 
+### Chia sẻ demo qua Cloudflare Tunnel
+
+Khi backend đang chạy ở cổng 8000 và frontend ở cổng 5173, mở terminal thứ ba trên máy đã cài `cloudflared` và chạy:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:5173
+```
+
+Mở URL HTTPS có đuôi `trycloudflare.com` mà terminal in ra. Nếu Vite báo `Blocked request`, đặt `DEV_ALLOWED_HOSTS` trong `frontend/.env` thành hostname vừa nhận (chỉ tên miền, bỏ `https://`), rồi khởi động lại frontend. Giữ cả ba terminal chạy trong buổi demo. Nhấn `Ctrl+C` ở terminal thứ ba khi muốn đóng tunnel.
+
 ## Kiểm tra
 
 Sau khi cài đủ thư viện Python và Node.js, chạy tại gốc repo:
